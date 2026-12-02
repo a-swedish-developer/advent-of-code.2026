@@ -13,17 +13,21 @@ function answerDay1({ fs, howMany = 3 }) {
     .map((item) => parseInt(item))
     .sort((a, b) => a - b)
 
-  //   console.log(sortedInputIds)
-
   const frequencyArray = getFrequencyArray(sortedInputIds)
 
-  console.log(frequencyArray)
+  const mostCommonIds = getItems(frequencyArray, howMany).map((item) => item.id)
 
-  const mostCommonItems = getItems(frequencyArray, howMany)
+  return getProductOfArray(mostCommonIds)
+}
 
-  console.log(mostCommonItems)
+function getProductOfArray(arr) {
+  let result = 1
 
-  return 0
+  for (let i = 0; i < arr.length; i++) {
+    result *= arr[i]
+  }
+
+  return result
 }
 
 function getItems(arr, howMany) {
@@ -53,8 +57,6 @@ function getFrequencyArray(sortedInputIds) {
     frequencyTable[current] = 1
   }
 
-  // console.log(frequencyTable)
-
   const frequencyKeys = Object.keys(frequencyTable).map((key) => parseInt(key))
   const infoArray = []
 
@@ -69,11 +71,6 @@ function getFrequencyArray(sortedInputIds) {
   }
 
   infoArray.sort((a, b) => b.frequency - a.frequency)
-
-  // console.log(infoArray)
-
-  //   console.log(typeof infoArray[0].id)
-  //   console.log(typeof infoArray[0].frequency)
 
   return infoArray
 }

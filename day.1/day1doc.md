@@ -8,3 +8,6 @@ Surely, these are the IDs for the gizmos, contraptions, and apparatuses!
 
 >>> 76 * 57 * 43
 186 276
+
+>>> 737 * 206 * 284
+43117448
