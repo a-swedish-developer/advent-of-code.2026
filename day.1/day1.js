@@ -2,7 +2,7 @@
 
 module.exports = { answerDay1 }
 
-function answerDay1({ fs }) {
+function answerDay1({ fs, howMany = 3 }) {
   const input = fs.readFileSync(`${__dirname}/day1.input.txt`, {
     encoding: 'utf8',
     flag: 'r',
@@ -13,11 +13,13 @@ function answerDay1({ fs }) {
     .map((item) => parseInt(item))
     .sort((a, b) => a - b)
 
-  console.log(sortedInputIds)
+//   console.log(sortedInputIds)
 
   const frequencyArray = getFrequencyArray(sortedInputIds)
 
   console.log(frequencyArray)
+
+  console.log(howMany)
 
   return 0
 }
@@ -60,8 +62,8 @@ function getFrequencyArray(sortedInputIds) {
 
   // console.log(infoArray)
 
-//   console.log(typeof infoArray[0].id)
-//   console.log(typeof infoArray[0].frequency)
+  //   console.log(typeof infoArray[0].id)
+  //   console.log(typeof infoArray[0].frequency)
 
   return infoArray
 }
