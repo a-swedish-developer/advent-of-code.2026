@@ -41,7 +41,7 @@ function getItems(arr, howMany) {
 /**
  *
  * @param {number[]} sortedInputIds
- * @returns {const infoArray: {id: number; frequency: number; }[]
+ * @returns {{id: number; frequency: number; }[]}
  */
 function getFrequencyArray(sortedInputIds) {
   const frequencyTable = {}
