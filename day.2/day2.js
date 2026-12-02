@@ -7,20 +7,10 @@ module.exports = { day2part1Answer, day2part2Answer }
 
 // TODO waypoints default arr
 function day2part1Answer({ fs }) {
-  let totalSteps = 0
-
   const programInstructions = getProgramInstructions(fs)
+  const waypoints = ['r', 'o', 'y', 'g', 'b', 'v']
 
-  let start = 'r'
-
-  for (let i = 0; i < programInstructions.length; i++) {
-    const current = programInstructions[i]
-
-    const steps = doSteps(start, current)
-    totalSteps = totalSteps + steps
-
-    start = current
-  }
+  const totalSteps = getTotalSteps(waypoints, programInstructions)
 
   return totalSteps
 }
