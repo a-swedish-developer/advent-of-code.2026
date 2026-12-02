@@ -17,19 +17,21 @@ function answerDay1Part1({ fs, howMany = 3 }) {
 function answerDay1Part2({ fs, howMany = 3 }) {
   const sortedInputIds = getSortedInputs(fs)
 
+  console.log(getLastItems(sortedInputIds))
+
   const frequencyArray = getFrequencyArray(sortedInputIds)
 
   // remove later
   const leastCommonIds = getLastItems(frequencyArray, howMany)
-//   console.log(leastCommonIds)
+  //   console.log(leastCommonIds)
 
-//   const leastCommonIds = getLastItems(frequencyArray, howMany).map(
-//     (item) => item.id,
-//   )
+  //   const leastCommonIds = getLastItems(frequencyArray, howMany).map(
+  //     (item) => item.id,
+  //   )
 
-//   console.log(leastCommonIds)
+  //   console.log(leastCommonIds)
 
-//   return getProductOfArray(leastCommonIds)
+  //   return getProductOfArray(leastCommonIds)
 }
 
 function getProductOfArray(arr) {
@@ -46,11 +48,11 @@ function getLastItems(arr, howMany) {
   // TODO right only last 3
 
   const last = []
-  for (let i = arr.length; i >= 0; i--) {
+  for (let i = arr.length - 1; i >= 0; i--) {
     last.push(arr[i])
   }
 
-  console.log('last', last)
+  //   console.log('last', last)
 
   return last
 }
@@ -97,6 +99,8 @@ function getFrequencyArray(sortedInputIds) {
 
   infoArray.sort((a, b) => b.frequency - a.frequency)
 
+  //   console.log(getLastItems(infoArray))
+
   return infoArray
 }
 
@@ -109,6 +113,6 @@ function getSortedInputs(fs) {
   return input
     .split('\n')
     .map((item) => parseInt(item))
-    .filter(item => Number.isInteger(item))
+    .filter((item) => Number.isInteger(item))
     .sort((a, b) => a - b)
 }
