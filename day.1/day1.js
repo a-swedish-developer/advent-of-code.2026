@@ -13,15 +13,25 @@ function answerDay1({ fs, howMany = 3 }) {
     .map((item) => parseInt(item))
     .sort((a, b) => a - b)
 
-//   console.log(sortedInputIds)
+  //   console.log(sortedInputIds)
 
   const frequencyArray = getFrequencyArray(sortedInputIds)
 
   console.log(frequencyArray)
 
-  console.log(howMany)
+  const mostCommonItems = getItems(frequencyArray, howMany)
+
+  console.log(mostCommonItems)
 
   return 0
+}
+
+function getItems(arr, howMany) {
+  const mostCommon = []
+  for (let i = 0; i < howMany; i++) {
+    mostCommon.push(arr[i])
+  }
+  return mostCommon
 }
 
 /**
