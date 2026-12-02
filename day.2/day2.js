@@ -32,6 +32,12 @@ function day2part2Answer({
   return totalSteps
 }
 
+/**
+ *
+ * @param {string[]} waypoints
+ * @param {string[]} programInstructions
+ * @returns {number}
+ */
 function getTotalSteps(waypoints, programInstructions) {
   let totalSteps = 0
 
@@ -51,6 +57,12 @@ function getTotalSteps(waypoints, programInstructions) {
   return totalSteps
 }
 
+/**
+ * @param {string[]} waypoints 
+ * @param {number} start 
+ * @param {number} end 
+ * @returns {number}
+ */
 function doSteps(waypoints, start, end) {
   // example: ['r', 'o', 'y', 'g', 'b', 'v', 'R', 'O', 'Y', 'G', 'B', 'V']
   const waypointsAndNextWaypoints = [
@@ -74,6 +86,11 @@ function doSteps(waypoints, start, end) {
   return steps
 }
 
+/**
+ * @param {*} fs 
+ * @param {string[]} waypoints 
+ * @returns {string[]}
+ */
 function getProgramInstructions(fs, waypoints) {
   const input = fs.readFileSync(`${__dirname}/day2input.txt`, {
     encoding: 'utf8',
