@@ -10,18 +10,19 @@ function day2part1Answer({ fs, waypoints = ['r', 'o', 'y', 'g', 'b', 'v'] }) {
   return totalSteps
 }
 
-function day2part2Answer({ fs, waypoints = ['r', 'o', 'y', 'g', 'b', 'v'] }) {
-  const programInstructions = getProgramInstructions(fs, waypoints)
-
-  // TODO fix this easy
-  const waypointsMap = {
+function day2part2Answer({
+  fs,
+  waypoints = ['r', 'o', 'y', 'g', 'b', 'v'],
+  waypointsMap = {
     o: 1,
     y: 2,
     g: 3,
     b: 4,
     v: 5,
     r: 6,
-  }
+  },
+}) {
+  const programInstructions = getProgramInstructions(fs, waypoints)
 
   // to sort after the most distant waypoints descending
   programInstructions.sort((a, b) => waypointsMap[b] - waypointsMap[a])
@@ -78,10 +79,6 @@ function getProgramInstructions(fs, waypoints) {
     encoding: 'utf8',
     flag: 'r',
   })
-
-  // TODO
-  // original: 3880
-  // furthest: 6391
 
   return input.split('').filter((str) => waypoints.includes(str))
 }
