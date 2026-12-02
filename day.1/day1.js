@@ -23,10 +23,7 @@ function answerDay1Part2({ fs, howMany = 3 }) {
     (item) => item.id,
   )
 
-  console.log(getLastItems(frequencyArray, howMany))
-  console.log(leastCommonIds)
-
-  // return getProductOfArray(leastCommonIds)
+  return getProductOfArray(leastCommonIds)
 }
 
 function getProductOfArray(arr) {
@@ -40,17 +37,12 @@ function getProductOfArray(arr) {
 }
 
 function getLastItems(arr, howMany) {
-  // TODO right only last 3
-
   const last = []
-
   const endIndex = arr.length - 1
 
   for (let i = endIndex; i > endIndex - howMany; i--) {
     last.push(arr[i])
   }
-
-  //   console.log('last', last)
 
   return last
 }
