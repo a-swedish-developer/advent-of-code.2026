@@ -8,32 +8,22 @@ module.exports = { day2part1Answer, day2part2Answer }
 // should be 16
 
 function day2part1Answer({ fs }) {
-  const waypoints = ['r', 'o', 'y', 'g', 'b', 'v']
-
   let totalSteps = 0
 
-  const programInstructions = ['o', 'b'] // getProgramInstructions(fs)
+  const programInstructions = getProgramInstructions(fs)
 
-  // actually should be 4
-  // actually, distance
-
-  // distance to next
-  // index of next
-
-  // well no, works for first
-  // minus first
-
-  // how many steps until
   let start = 'r'
 
   for (let i = 0; i < programInstructions.length; i++) {
     const current = programInstructions[i]
-    
+
     const steps = doSteps(start, current)
     totalSteps = totalSteps + steps
 
     start = current
 
+    console.log(current)
+    console.log('steps', steps)
     console.log('total', totalSteps)
   }
 
@@ -43,12 +33,17 @@ function day2part1Answer({ fs }) {
 function day2part2Answer() {}
 
 function doSteps(start = 'r', end) {
-  const waypoints = ['r', 'o', 'y', 'g', 'b', 'v']
+  const waypoints = ['r', 'o', 'y', 'g', 'b', 'v', 'R', 'O', 'Y', 'G', 'B', 'V']
 
   let steps = 0
 
   const startIndex = waypoints.indexOf(start)
-  const endIndex = waypoints.indexOf(end)
+  let endIndex = waypoints.indexOf(end)
+
+  if (endIndex <= startIndex) {
+    // now just have to handle if endIndex is before startIndex
+    endIndex = waypoints.indexOf(end.toUpperCase())
+  }
 
   for (let i = startIndex; i < endIndex; i++) {
     steps = steps + 1
