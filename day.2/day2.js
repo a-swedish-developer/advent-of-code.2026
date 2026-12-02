@@ -6,7 +6,6 @@ function day2part1Answer({ fs }) {
   let totalSteps = 0
 
   const programInstructions = getProgramInstructions(fs)
-  console.log(programInstructions)
 
   let start = 'r'
 
@@ -17,13 +16,9 @@ function day2part1Answer({ fs }) {
     totalSteps = totalSteps + steps
 
     start = current
-
-    console.log(current)
-    console.log('steps', steps)
-    console.log('total', totalSteps)
   }
 
-  //   return totalSteps
+  return totalSteps
 }
 
 function day2part2Answer() {}
@@ -58,6 +53,7 @@ function getProgramInstructions(fs) {
     flag: 'r',
   })
 
-  return input.split('')
-  // .filter((item) => Number.isInteger(item))
+  return input
+    .split('')
+    .filter((str) => ['r', 'o', 'y', 'g', 'b', 'v'].includes(str))
 }
