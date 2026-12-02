@@ -8,30 +8,17 @@ function answerDay1({ fs }) {
     flag: 'r',
   })
 
-  const sortedInputNumbers = input
+  const sortedInputIds = input
     .split('\n')
     .map((item) => parseInt(item))
     .sort((a, b) => a - b)
 
-  console.log(sortedInputNumbers)
+  console.log(sortedInputIds)
 
   const frequencyTable = {}
 
-  //   const object = {
-  //     prop: 'exists',
-  //   }
-
-  //   console.log(Object.hasOwn(object, 'prop'))
-  //   // Expected output: true
-
-  //   console.log(Object.hasOwn(object, 'toString'))
-  //   // Expected output: false
-
-  //   console.log(Object.hasOwn(object, 'undeclaredPropertyValue'))
-  //   // Expected output: false
-
-  for (let i = 0; i < sortedInputNumbers.length; i++) {
-    const current = sortedInputNumbers[i]
+  for (let i = 0; i < sortedInputIds.length; i++) {
+    const current = sortedInputIds[i]
 
     if (Object.hasOwn(frequencyTable, current)) {
       frequencyTable[current] = frequencyTable[current] + 1
@@ -42,6 +29,23 @@ function answerDay1({ fs }) {
   }
 
   console.log(frequencyTable)
+
+  const frequencyKeys = Object.keys(frequencyTable)
+  const infoArray = []
+
+  for (let i = 0; i < frequencyKeys.length; i++) {
+    const current = frequencyKeys[i]
+    const info = {
+      id: current,
+      frequency: frequencyTable[current],
+    }
+
+    infoArray.push(info)
+  }
+
+  infoArray.sort((a, b) => b.frequency-a.frequency)
+
+  console.log(infoArray)
 
   return 0
 }
