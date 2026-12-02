@@ -26,8 +26,6 @@ function day2part1Answer({ fs }) {
 }
 
 function day2part2Answer({ fs }) {
-  let totalSteps = 0
-
   const programInstructions = getProgramInstructions(fs)
 
   const waypointsMap = {
@@ -39,6 +37,7 @@ function day2part2Answer({ fs }) {
     r: 6,
   }
 
+  const waypoints = ['r', 'o', 'y', 'g', 'b', 'v']
 
   console.log(programInstructions)
 
@@ -46,9 +45,33 @@ function day2part2Answer({ fs }) {
   programInstructions.sort((a, b) => waypointsMap[b] - waypointsMap[a])
 
   console.log(programInstructions)
+
+  const totalSteps = getTotalSteps(waypoints, programInstructions)
+
+  return totalSteps
+}
+
+function getTotalSteps(waypoints, programInstructions) {
+  let totalSteps = 0
+
+  programInstructions
+
+  let start = waypoints[0]
+
+  for (let i = 0; i < programInstructions.length; i++) {
+    const current = programInstructions[i]
+
+    const steps = doSteps(start, current)
+    totalSteps = totalSteps + steps
+
+    start = current
+  }
+
+  return totalSteps
 }
 
 function doSteps(start = 'r', end) {
+  // TODO param see above, ... pattern
   const waypoints = ['r', 'o', 'y', 'g', 'b', 'v', 'R', 'O', 'Y', 'G', 'B', 'V']
 
   let steps = 0
@@ -68,6 +91,7 @@ function doSteps(start = 'r', end) {
 }
 
 function getProgramInstructions(fs) {
+  // TODO låt stå
   // obbvb = 16, works
   // roygbv = 11, works
   // vbgyor = 30, works
