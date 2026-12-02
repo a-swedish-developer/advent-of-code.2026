@@ -2,6 +2,10 @@
 
 module.exports = { day2part1Answer, day2part2Answer }
 
+// Starting at a red waypoint
+// that was in part 1 too
+
+// TODO waypoints default arr
 function day2part1Answer({ fs }) {
   let totalSteps = 0
 
@@ -21,7 +25,28 @@ function day2part1Answer({ fs }) {
   return totalSteps
 }
 
-function day2part2Answer() {}
+function day2part2Answer({ fs }) {
+  let totalSteps = 0
+
+  const programInstructions = getProgramInstructions(fs)
+
+  const waypointsMap = {
+    o: 1,
+    y: 2,
+    g: 3,
+    b: 4,
+    v: 5,
+    r: 6,
+  }
+
+
+  console.log(programInstructions)
+
+  // to sort after the most distant waypoints descending
+  programInstructions.sort((a, b) => waypointsMap[b] - waypointsMap[a])
+
+  console.log(programInstructions)
+}
 
 function doSteps(start = 'r', end) {
   const waypoints = ['r', 'o', 'y', 'g', 'b', 'v', 'R', 'O', 'Y', 'G', 'B', 'V']
@@ -48,10 +73,16 @@ function getProgramInstructions(fs) {
   // vbgyor = 30, works
   // vvvvvv = 35, works
 
-  const input = fs.readFileSync(`${__dirname}/day2input.txt`, {
-    encoding: 'utf8',
-    flag: 'r',
-  })
+  //   return 'rr' // 12
+  //   return 'r' // 6
+
+  //   const input = fs.readFileSync(`${__dirname}/day2input.txt`, {
+  //     encoding: 'utf8',
+  //     flag: 'r',
+  //   })
+
+  // The program vrvbvg could be rearranged into rvvvbg, a total distance of 33.
+  const input = 'vrvbvg'
 
   return input
     .split('')
