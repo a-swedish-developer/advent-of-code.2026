@@ -109,5 +109,6 @@ function getSortedInputs(fs) {
   return input
     .split('\n')
     .map((item) => parseInt(item))
+    .filter(item => Number.isInteger(item))
     .sort((a, b) => a - b)
 }
