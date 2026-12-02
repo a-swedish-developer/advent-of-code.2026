@@ -3,7 +3,7 @@
 module.exports = { answerDay1 }
 
 function answerDay1({ fs }) {
-  const input = fs.readFileSync(`${__dirname}/testinput.txt`, {
+  const input = fs.readFileSync(`${__dirname}/day1.input.txt`, {
     encoding: 'utf8',
     flag: 'r',
   })
