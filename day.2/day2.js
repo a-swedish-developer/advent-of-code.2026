@@ -2,15 +2,11 @@
 
 module.exports = { day2part1Answer, day2part2Answer }
 
-// https://adventofcode.com/2026/day/2
-
-// obbvb
-// should be 16
-
 function day2part1Answer({ fs }) {
   let totalSteps = 0
 
   const programInstructions = getProgramInstructions(fs)
+  console.log(programInstructions)
 
   let start = 'r'
 
@@ -27,7 +23,7 @@ function day2part1Answer({ fs }) {
     console.log('total', totalSteps)
   }
 
-  return totalSteps
+  //   return totalSteps
 }
 
 function day2part2Answer() {}
@@ -41,7 +37,6 @@ function doSteps(start = 'r', end) {
   let endIndex = waypoints.indexOf(end)
 
   if (endIndex <= startIndex) {
-    // now just have to handle if endIndex is before startIndex
     endIndex = waypoints.indexOf(end.toUpperCase())
   }
 
@@ -53,5 +48,16 @@ function doSteps(start = 'r', end) {
 }
 
 function getProgramInstructions(fs) {
-  return 'obbvb'.split('')
+  // obbvb = 16, works
+  // roygbv = 11, works
+  // vbgyor = 30, works
+  // vvvvvv = 35, works
+
+  const input = fs.readFileSync(`${__dirname}/day2input.txt`, {
+    encoding: 'utf8',
+    flag: 'r',
+  })
+
+  return input.split('')
+  // .filter((item) => Number.isInteger(item))
 }
