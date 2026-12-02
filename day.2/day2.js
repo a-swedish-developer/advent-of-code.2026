@@ -41,8 +41,6 @@ function day2part2Answer({
 function getTotalSteps(waypoints, programInstructions) {
   let totalSteps = 0
 
-  programInstructions
-
   let start = waypoints[0]
 
   for (let i = 0; i < programInstructions.length; i++) {
@@ -59,8 +57,8 @@ function getTotalSteps(waypoints, programInstructions) {
 
 /**
  * @param {string[]} waypoints 
- * @param {number} start 
- * @param {number} end 
+ * @param {string} start 
+ * @param {string} end 
  * @returns {number}
  */
 function doSteps(waypoints, start, end) {
