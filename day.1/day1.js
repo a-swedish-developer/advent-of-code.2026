@@ -25,7 +25,7 @@ function answerDay1({ fs }) {
 /**
  *
  * @param {number[]} sortedInputIds
- * @returns {const infoArray: {id: string; frequency: any; }[]
+ * @returns {const infoArray: {id: number; frequency: number; }[]
  */
 function getFrequencyArray(sortedInputIds) {
   const frequencyTable = {}
@@ -43,7 +43,7 @@ function getFrequencyArray(sortedInputIds) {
 
   // console.log(frequencyTable)
 
-  const frequencyKeys = Object.keys(frequencyTable)
+  const frequencyKeys = Object.keys(frequencyTable).map((key) => parseInt(key))
   const infoArray = []
 
   for (let i = 0; i < frequencyKeys.length; i++) {
@@ -60,8 +60,8 @@ function getFrequencyArray(sortedInputIds) {
 
   // console.log(infoArray)
 
-  console.log(typeof infoArray[0].id)
-  console.log(typeof infoArray[0].frequency)
+//   console.log(typeof infoArray[0].id)
+//   console.log(typeof infoArray[0].frequency)
 
   return infoArray
 }
