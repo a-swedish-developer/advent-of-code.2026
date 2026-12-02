@@ -7,30 +7,56 @@ module.exports = { day2part1Answer, day2part2Answer }
 // obbvb
 // should be 16
 
-function day2part1Answer({fs}) {
-  const waypointsMap = {
-    r: 0,
-    o: 1,
-    y: 2,
-    g: 3,
-    b: 4,
-    v: 5,
-  }
+function day2part1Answer({ fs }) {
+  const waypoints = ['r', 'o', 'y', 'g', 'b', 'v']
 
-  let steps = 0
+  let totalSteps = 0
 
-  const programInstructions = ['o', 'b',] // getProgramInstructions(fs)
+  const programInstructions = ['o', 'b'] // getProgramInstructions(fs)
+
+  // actually should be 4
+  // actually, distance
+
+  // distance to next
+  // index of next
+
+  // well no, works for first
+  // minus first
+
+  // how many steps until
+  let start = 'r'
 
   for (let i = 0; i < programInstructions.length; i++) {
     const current = programInstructions[i]
-    steps = steps + waypointsMap[current]
+    
+    const steps = doSteps(start, current)
+    totalSteps = totalSteps + steps
+
+    start = current
+
+    console.log('total', totalSteps)
+  }
+
+  return totalSteps
+}
+
+function day2part2Answer() {}
+
+function doSteps(start = 'r', end) {
+  const waypoints = ['r', 'o', 'y', 'g', 'b', 'v']
+
+  let steps = 0
+
+  const startIndex = waypoints.indexOf(start)
+  const endIndex = waypoints.indexOf(end)
+
+  for (let i = startIndex; i < endIndex; i++) {
+    steps = steps + 1
   }
 
   return steps
 }
 
-function day2part2Answer() {}
-
 function getProgramInstructions(fs) {
-    return 'obbvb'.split('')
+  return 'obbvb'.split('')
 }
